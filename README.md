@@ -1,5 +1,7 @@
 # DCASE 2026
 
+**Interview prep:** [60-second pitch, questions, bugs to find and CV bullets](docs/interview.md)
+
 [Research guide](research/README.md) · [Paper draft](research/manuscript.md) · [Remote runs](research/REMOTE.md)
 
 **Question.** Which audio models still work when the recording conditions, labels or tasks change?
