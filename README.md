@@ -2,13 +2,15 @@
 
 [Research guide](research/README.md) · [Paper draft](research/manuscript.md) · [Remote runs](research/REMOTE.md)
 
-**Which audio models still work when recording conditions, labels or tasks change?**
+**Question.** Which audio models still work when the recording conditions, labels or tasks change?
 
-This retrospective covers all seven tasks. Each task has its own data, protocol and score. The CPU demo calculates one local diagnostic per task on invented examples.
+**Answer so far.** No audio model has been trained yet. What exists is a study plan for each of the seven tasks, and a **Task 2 scorer** (anomalous machine sounds) checked on 22 made-up clips.
 
-**Status** · CPU demonstration with synthetic inputs. Official evaluation pending.
+![What the Task 2 score rewards, on three made-up cases](docs/figures/section.png)
 
-## Tasks
+> **Read this first.** Everything here uses made-up inputs. **Known gap:** this scorer counts a tie between a normal and an anomalous clip as a miss, and computes the partial AUC without the standardisation scikit-learn applies. On the tie case, scikit-learn's `roc_auc_score` gives 0.975 for the source AUC (here 0.95) and 0.934 for the partial AUC with `max_fpr=0.1` (here 0.75). Match the organisers' evaluator before scoring any detector.
+
+## The seven tasks
 
 | Task | Study | Official source |
 | --- | --- | --- |
@@ -20,25 +22,50 @@ This retrospective covers all seven tasks. Each task has its own data, protocol 
 | 6 | [Audio moment retrieval](tasks/task6/README.md) | [Protocol](https://dcase.community/challenge2026/task-audio-moment-retrieval-from-long-audio) |
 | 7 | [Domain-agnostic incremental audio classification](tasks/task7/README.md) | [Protocol](https://dcase.community/challenge2026/task-domain-agnostic-incremental-learning-for-audio-classification) |
 
-## Quick start
+## How the Task 2 score works
 
-Use Python 3.11 or newer from the repository root. The demo and tests use the standard library.
-
-```bash
-python scripts/demo.py
-python -m unittest discover -s tests -v
+```mermaid
+flowchart LR
+    A["Detector gives every clip<br/>an anomaly score"] --> B["Per machine section"]
+    B --> C["AUC: source-domain normals<br/>vs all anomalies"]
+    B --> D["AUC: target-domain normals<br/>vs all anomalies"]
+    B --> E["Partial AUC: top 10%<br/>of normal scores"]
+    C & D & E --> F["Harmonic mean<br/>(any zero gives zero)"]
 ```
 
-The demo prints JSON. The [saved example](results/demo.json) is reproducible without a GPU or a dataset download.
+The harmonic mean punishes a detector that is good in one domain and bad in the other, which is the point of the task: machines recorded in new conditions.
 
-## First experiment
+## Results on the made-up checks
 
-Choose one task from the table. Follow its official development-data terms and record the baseline revision, sample rate, split manifest and evaluator version.
+| Case | AUC source | AUC target | Partial AUC | Harmonic mean |
+|---|--:|--:|--:|--:|
+| All anomalies score highest | 1.00 | 1.00 | 1.00 | 1.00 |
+| One anomaly ties the top normal clip | 0.95 | 1.00 | 0.75 | 0.89 |
+| Scores flipped | 0.00 | 0.00 | 0.00 | 0.00 |
 
-[Run plan](docs/PLAN.md) · [Ideas log](docs/ideas-log.md) · [Learning notes](NOTES.md) · [Results](results/README.md)
+[Raw numbers](results/section.json) · [Scorer](scripts/section_score.py) · [Tests](scripts/test_section.py)
 
-[DCASE 2026 archive](https://dcase.community/challenge2026/)
+## What this teaches
 
-## Task 2 formula checks
+- **AUC is a ranking metric.** It only asks whether anomalies score above normal clips, so how ties are counted matters.
+- **Partial AUC looks at the strict end.** It only uses the most suspicious normal clips, where false alarms are expensive.
+- **Test the metric before the model.** Known cases (perfect, tie, reversed) show exactly what a scorer does. Here the tie test still expects the tie-as-miss values, so update it when the scorer is matched to the official one.
 
-Three synthetic checks cover 22 clips. The harmonic score goes from 1 to 0 under reversal. A tie with the largest normal score reduced source AUC to 0.95 and pooled partial AUC to 0.75. This validates metric behavior on fixtures. Audio-model evaluation awaits the development split. [Measurements](results/section.json) · [Run instructions](docs/experiment-log.md) · [Cluster guide](docs/slurm-guide.md)
+## Open work
+
+- Compare this scorer with the organisers' evaluator on released development predictions, ties included, then update `scripts/test_section.py`.
+- Pick one task, pin its baseline, sample rate, split and evaluator version, and train a first model ([run plan](docs/PLAN.md)).
+
+## Try it
+
+```bash
+python -m unittest discover -s tests -v   # standard library only
+python scripts/demo.py                    # tiny made-up example, prints JSON
+python scripts/test_section.py            # scorer checks (not part of CI)
+```
+
+Redraw the new chart from the saved results (needs matplotlib): `python scripts/plot_section.py`
+
+[Run plan](docs/PLAN.md) · [Ideas log](docs/ideas-log.md) · [Experiment log](docs/experiment-log.md) · [Findings](docs/findings.md) · [Next steps](docs/next-steps.md) · [Learning notes](NOTES.md) · [Cluster guide](docs/slurm-guide.md)
+
+[DCASE 2026](https://dcase.community/challenge2026/) · [Sources](NOTICE.md)
