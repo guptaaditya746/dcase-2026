@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "metrics": {
+    "task1_path_overlap": 0.3333333333333333,
+    "task2_pair_accuracy": 0.75,
+    "task3_angular_error_degrees": 10,
+    "task4_mask_iou": 0.5,
+    "task5_audio_gain": 0.3333333333333333,
+    "task6_temporal_iou": 0.5,
+    "task7_forgetting": 0.15000000000000002
+  }
+}
