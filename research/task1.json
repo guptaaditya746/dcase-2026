@@ -1,0 +1,15 @@
+{
+  "project": "dcase-2026",
+  "title": "Heterogeneous audio classification",
+  "parameter": "hierarchy loss weight",
+  "grid": [
+    0.1,
+    0.5,
+    1
+  ],
+  "metric": "hierarchical F-score",
+  "direction": "max",
+  "group": "recording source",
+  "baseline": "flat classifier",
+  "candidate": "taxonomy-aware classifier"
+}

@@ -1,0 +1,15 @@
+{
+  "project": "dcase-2026",
+  "title": "Acoustic anomaly detection",
+  "parameter": "noise mixture probability",
+  "grid": [
+    0.1,
+    0.3,
+    0.5
+  ],
+  "metric": "ROC AUC",
+  "direction": "max",
+  "group": "machine identity",
+  "baseline": "unmodified organiser baseline",
+  "candidate": "noise-normalised anomaly detector"
+}

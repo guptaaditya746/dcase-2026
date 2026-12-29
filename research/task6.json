@@ -1,0 +1,15 @@
+{
+  "project": "dcase-2026",
+  "title": "Audio moment retrieval",
+  "parameter": "retrieved windows",
+  "grid": [
+    2,
+    4,
+    8
+  ],
+  "metric": "temporal intersection over union",
+  "direction": "max",
+  "group": "source recording",
+  "baseline": "fixed windows",
+  "candidate": "coarse search and refinement"
+}

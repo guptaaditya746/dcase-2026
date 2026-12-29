@@ -1,0 +1,15 @@
+{
+  "project": "dcase-2026",
+  "title": "Domain-agnostic incremental audio classification",
+  "parameter": "replay fraction",
+  "grid": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "metric": "final average accuracy",
+  "direction": "max",
+  "group": "independent task sequence",
+  "baseline": "sequential fine-tuning",
+  "candidate": "exemplar replay"
+}

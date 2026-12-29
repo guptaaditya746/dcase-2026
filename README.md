@@ -1,5 +1,7 @@
 # DCASE 2026
 
+[Research guide](research/README.md) · [Paper draft](research/manuscript.md) · [Remote runs](research/REMOTE.md)
+
 **Which audio models still work when recording conditions, labels or tasks change?**
 
 This retrospective covers all seven tasks. Each task has its own data, protocol and score. The CPU demo calculates one local diagnostic per task on invented examples.

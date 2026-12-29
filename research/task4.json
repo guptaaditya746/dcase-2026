@@ -1,0 +1,15 @@
+{
+  "project": "dcase-2026",
+  "title": "Spatial semantic segmentation",
+  "parameter": "temporal window in frames",
+  "grid": [
+    1,
+    3,
+    5
+  ],
+  "metric": "mask intersection over union",
+  "direction": "max",
+  "group": "room",
+  "baseline": "framewise masks",
+  "candidate": "temporally smoothed masks"
+}

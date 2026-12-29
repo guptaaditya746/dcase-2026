@@ -1,0 +1,15 @@
+{
+  "project": "dcase-2026",
+  "title": "Semantic acoustic imaging",
+  "parameter": "video dropout probability",
+  "grid": [
+    0.1,
+    0.3,
+    0.5
+  ],
+  "metric": "angular error in degrees",
+  "direction": "min",
+  "group": "recorded scene",
+  "baseline": "audio alone",
+  "candidate": "audio and video"
+}
