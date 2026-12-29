@@ -38,3 +38,7 @@ Choose one task from the table. Follow its official development-data terms and r
 [Run plan](docs/PLAN.md) · [Ideas log](docs/ideas-log.md) · [Learning notes](NOTES.md) · [Results](results/README.md)
 
 [DCASE 2026 archive](https://dcase.community/challenge2026/)
+
+## Task 2 formula checks
+
+Three synthetic checks cover 22 clips. The harmonic score goes from 1 to 0 under reversal. A tie with the largest normal score reduced source AUC to 0.95 and pooled partial AUC to 0.75. This validates metric behavior on fixtures. Audio-model evaluation awaits the development split. [Measurements](results/section.json) · [Run instructions](docs/experiment-log.md) · [Cluster guide](docs/slurm-guide.md)

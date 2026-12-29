@@ -25,3 +25,9 @@ A detector can recognise a recording environment. Compare across domains and kee
 ## Reference
 
 [DCASE 2026 Task 2 protocol](https://dcase.community/challenge2026/task-first-shot-unsupervised-anomalous-sound-detection-for-machine-condition-monitoring)
+
+## Task 2 formula checks
+
+Three synthetic checks cover 22 clips. The harmonic score goes from 1 to 0 under reversal. A tie with the largest normal score reduced source AUC to 0.95 and pooled partial AUC to 0.75. This validates metric behavior on fixtures. Audio-model evaluation awaits the development split.
+
+Cross-check ties and partial AUC against the organizers’ executable evaluator on released development predictions before comparing detectors.

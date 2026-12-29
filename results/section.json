@@ -1,0 +1,45 @@
+{
+  "synthetic": true,
+  "ordered": {
+    "sections": [
+      {
+        "machine": "fan",
+        "section": "00",
+        "metrics": {
+          "source": 1.0,
+          "target": 1.0,
+          "partial": 1.0
+        }
+      }
+    ],
+    "harmonic": 1.0
+  },
+  "tie": {
+    "sections": [
+      {
+        "machine": "fan",
+        "section": "00",
+        "metrics": {
+          "source": 0.95,
+          "target": 1.0,
+          "partial": 0.75
+        }
+      }
+    ],
+    "harmonic": 0.8860103626943007
+  },
+  "reversed": {
+    "sections": [
+      {
+        "machine": "fan",
+        "section": "00",
+        "metrics": {
+          "source": 0.0,
+          "target": 0.0,
+          "partial": 0.0
+        }
+      }
+    ],
+    "harmonic": 0.0
+  }
+}
