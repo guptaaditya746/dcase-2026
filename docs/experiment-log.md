@@ -61,4 +61,4 @@ All four are within the 1.5-point rule, so the baseline is **reproduced**. Per-m
 
 ## 30 Dec 2026: cleanup
 
-- Removed the 17 downloaded Task 2 zip archives (8157285315 bytes, outside the repo). They were already unpacked, and their MD5 sums are recorded in `results/task2_baseline.json`. Download again from Zenodo with `scripts/task2_run_baseline.sh` if needed.
+- Removed the 17 downloaded Task 2 zip archives (8157285315 bytes, outside the repo). They were already unpacked, and their MD5 sums are recorded in `results/task2_baseline.json`. To get them again, download the same files from the Zenodo records listed in `results/task2_baseline.json` and check the MD5 sums.
