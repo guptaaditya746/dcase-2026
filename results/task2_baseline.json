@@ -1,0 +1,1779 @@
+{
+ "what": "Official DCASE 2026 Task 2 autoencoder baseline, retrained by us, scored with the official evaluator",
+ "units": "percent (AUC x 100); official score = harmonic mean of every AUC source, AUC target and pAUC",
+ "decision_rule": "reproduced if the seed-mean official score is within 1.5 points of the published value",
+ "decision": {
+  "dev_MSE": {
+   "ours_mean": 56.650083518142814,
+   "published": 56.66,
+   "gap": -0.009916481857182191,
+   "reproduced": true,
+   "n_seeds": 3
+  },
+  "dev_MAHALA": {
+   "ours_mean": 57.543359846217264,
+   "published": 57.66,
+   "gap": -0.11664015378273263,
+   "reproduced": true,
+   "n_seeds": 3
+  },
+  "eval_MSE": {
+   "ours_mean": 59.46834717423421,
+   "published": 59.8,
+   "gap": -0.3316528257657865,
+   "reproduced": true,
+   "n_seeds": 3
+  },
+  "eval_MAHALA": {
+   "ours_mean": 55.276272939576835,
+   "published": 54.76,
+   "gap": 0.5162729395768366,
+   "reproduced": true,
+   "n_seeds": 3
+  }
+ },
+ "summary": {
+  "dev": {
+   "MSE": {
+    "official_score": {
+     "mean": 56.650083518142814,
+     "min": 55.72140132338149,
+     "max": 57.17926289584126,
+     "std": 0.8068717164113514,
+     "n": 3
+    },
+    "machines": {
+     "ToyCar": {
+      "auc_source": {
+       "mean": 74.61999999999999,
+       "min": 73.92,
+       "max": 75.33999999999999,
+       "std": 0.7102112361825819,
+       "n": 3
+      },
+      "auc_target": {
+       "mean": 38.18666666666667,
+       "min": 37.480000000000004,
+       "max": 38.84,
+       "std": 0.6815668223537094,
+       "n": 3
+      },
+      "pauc": {
+       "mean": 54.263157894736835,
+       "min": 54.10526315789473,
+       "max": 54.368421052631575,
+       "std": 0.13925006900339942,
+       "n": 3
+      },
+      "machine_score": {
+       "mean": 51.70724187491648,
+       "min": 51.114704989480494,
+       "max": 52.23689955619316,
+       "std": 0.563733542665892,
+       "n": 3
+      }
+     },
+     "ToyCarEmu": {
+      "auc_source": {
+       "mean": 75.21333333333334,
+       "min": 73.42,
+       "max": 76.32,
+       "std": 1.567205581068842,
+       "n": 3
+      },
+      "auc_target": {
+       "mean": 62.38,
+       "min": 54.96000000000001,
+       "max": 67.38,
+       "std": 6.554113212327046,
+       "n": 3
+      },
+      "pauc": {
+       "mean": 57.70175438596491,
+       "min": 55.421052631578945,
+       "max": 59.94736842105263,
+       "std": 2.2633618839115988,
+       "n": 3
+      },
+      "machine_score": {
+       "mean": 64.1924204609221,
+       "min": 60.80079385122108,
+       "max": 66.45583109507031,
+       "std": 2.9915740042576044,
+       "n": 3
+      }
+     },
+     "bearingEmu": {
+      "auc_source": {
+       "mean": 62.58,
+       "min": 60.040000000000006,
+       "max": 64.02,
+       "std": 2.206263810155071,
+       "n": 3
+      },
+      "auc_target": {
+       "mean": 60.806666666666665,
+       "min": 59.400000000000006,
+       "max": 61.75999999999999,
+       "std": 1.2435969336297508,
+       "n": 3
+      },
+      "pauc": {
+       "mean": 60.01754385964912,
+       "min": 59.473684210526315,
+       "max": 60.89473684210527,
+       "std": 0.766929578750685,
+       "n": 3
+      },
+      "machine_score": {
+       "mean": 61.1098610460515,
+       "min": 59.63652837809399,
+       "max": 62.089937486551364,
+       "std": 1.2989535568332333,
+       "n": 3
+      }
+     },
+     "fan": {
+      "auc_source": {
+       "mean": 61.026666666666664,
+       "min": 60.53999999999999,
+       "max": 61.6,
+       "std": 0.5352880844305593,
+       "n": 3
+      },
+      "auc_target": {
+       "mean": 47.45333333333333,
+       "min": 46.71999999999999,
+       "max": 48.58,
+       "std": 0.990420785996203,
+       "n": 3
+      },
+      "pauc": {
+       "mean": 53.33333333333333,
+       "min": 53.21052631578947,
+       "max": 53.421052631578945,
+       "std": 0.10956136839295348,
+       "n": 3
+      },
+      "machine_score": {
+       "mean": 53.367777256950156,
+       "min": 52.895697185540634,
+       "max": 53.82917564341092,
+       "std": 0.4668308918891084,
+       "n": 3
+      }
+     },
+     "gearboxEmu": {
+      "auc_source": {
+       "mean": 66.62,
+       "min": 64.62,
+       "max": 67.94,
+       "std": 1.7613631085043158,
+       "n": 3
+      },
+      "auc_target": {
+       "mean": 44.56,
+       "min": 34.160000000000004,
+       "max": 50.66,
+       "std": 9.051519209502896,
+       "n": 3
+      },
+      "pauc": {
+       "mean": 51.561403508771924,
+       "min": 49.84210526315789,
+       "max": 53.89473684210526,
+       "std": 2.0949307853442787,
+       "n": 3
+      },
+      "machine_score": {
+       "mean": 52.489610576946596,
+       "min": 46.28740470775022,
+       "max": 56.58989679114295,
+       "std": 5.463413352396925,
+       "n": 3
+      }
+     },
+     "sliderEmu": {
+      "auc_source": {
+       "mean": 67.06666666666666,
+       "min": 65.75999999999999,
+       "max": 68.26,
+       "std": 1.2538474123007752,
+       "n": 3
+      },
+      "auc_target": {
+       "mean": 45.57333333333334,
+       "min": 44.92,
+       "max": 46.040000000000006,
+       "std": 0.5828664798505184,
+       "n": 3
+      },
+      "pauc": {
+       "mean": 50.89473684210526,
+       "min": 50.78947368421053,
+       "max": 51.0,
+       "std": 0.10526315789473628,
+       "n": 3
+      },
+      "machine_score": {
+       "mean": 53.093903964678404,
+       "min": 52.523759179061756,
+       "max": 53.592526269310326,
+       "std": 0.5379613111221446,
+       "n": 3
+      }
+     },
+     "valveEmu": {
+      "auc_source": {
+       "mean": 70.87,
+       "min": 68.99,
+       "max": 74.58,
+       "std": 3.213051509079802,
+       "n": 3
+      },
+      "auc_target": {
+       "mean": 69.94,
+       "min": 68.17999999999999,
+       "max": 72.58,
+       "std": 2.328261153736841,
+       "n": 3
+      },
+      "pauc": {
+       "mean": 55.385964912280706,
+       "min": 54.736842105263165,
+       "max": 56.42105263157895,
+       "std": 0.906017637450901,
+       "n": 3
+      },
+      "machine_score": {
+       "mean": 64.56035116049335,
+       "min": 63.26358427653915,
+       "max": 66.79996773450254,
+       "std": 1.9476206365632105,
+       "n": 3
+      }
+     }
+    }
+   },
+   "MAHALA": {
+    "official_score": {
+     "mean": 57.543359846217264,
+     "min": 57.08301904956764,
+     "max": 58.002673241360434,
+     "std": 0.4598279567250192,
+     "n": 3
+    },
+    "machines": {
+     "ToyCar": {
+      "auc_source": {
+       "mean": 76.12,
+       "min": 75.46,
+       "max": 76.54,
+       "std": 0.578619045659583,
+       "n": 3
+      },
+      "auc_target": {
+       "mean": 53.02,
+       "min": 51.42,
+       "max": 54.44,
+       "std": 1.5180250327316722,
+       "n": 3
+      },
+      "pauc": {
+       "mean": 57.333333333333336,
+       "min": 56.99999999999999,
+       "max": 57.8421052631579,
+       "std": 0.44762634463765494,
+       "n": 3
+      },
+      "machine_score": {
+       "mean": 60.67345638105591,
+       "min": 59.89529454130652,
+       "max": 61.57337901824453,
+       "std": 0.8456424461791516,
+       "n": 3
+      }
+     },
+     "ToyCarEmu": {
+      "auc_source": {
+       "mean": 70.24,
+       "min": 68.86,
+       "max": 71.96000000000001,
+       "std": 1.5777198737418558,
+       "n": 3
+      },
+      "auc_target": {
+       "mean": 68.18,
+       "min": 60.30000000000001,
+       "max": 73.1,
+       "std": 6.894287490379255,
+       "n": 3
+      },
+      "pauc": {
+       "mean": 53.64912280701754,
+       "min": 52.68421052631579,
+       "max": 54.315789473684205,
+       "std": 0.8557016419829601,
+       "n": 3
+      },
+      "machine_score": {
+       "mean": 62.973813183028085,
+       "min": 61.20332778327883,
+       "max": 63.874552168570816,
+       "std": 1.5333636385128828,
+       "n": 3
+      }
+     },
+     "bearingEmu": {
+      "auc_source": {
+       "mean": 65.77333333333333,
+       "min": 62.47999999999999,
+       "max": 67.74,
+       "std": 2.87000580719506,
+       "n": 3
+      },
+      "auc_target": {
+       "mean": 62.50666666666667,
+       "min": 61.519999999999996,
+       "max": 64.2,
+       "std": 1.4731372418526842,
+       "n": 3
+      },
+      "pauc": {
+       "mean": 60.05263157894737,
+       "min": 59.631578947368425,
+       "max": 60.31578947368421,
+       "std": 0.36842105263157726,
+       "n": 3
+      },
+      "machine_score": {
+       "mean": 62.67157367050898,
+       "min": 61.51857615509558,
+       "max": 63.90178940653207,
+       "std": 1.1934816046555616,
+       "n": 3
+      }
+     },
+     "fan": {
+      "auc_source": {
+       "mean": 59.213333333333324,
+       "min": 56.66,
+       "max": 60.55999999999999,
+       "std": 2.2123592233932805,
+       "n": 3
+      },
+      "auc_target": {
+       "mean": 46.38666666666667,
+       "min": 44.580000000000005,
+       "max": 47.86,
+       "std": 1.6652126991268479,
+       "n": 3
+      },
+      "pauc": {
+       "mean": 52.31578947368421,
+       "min": 52.05263157894737,
+       "max": 52.84210526315789,
+       "std": 0.4558028440970695,
+       "n": 3
+      },
+      "machine_score": {
+       "mean": 52.099248684593945,
+       "min": 51.489267549404794,
+       "max": 53.256523418770584,
+       "std": 1.0027193224285,
+       "n": 3
+      }
+     },
+     "gearboxEmu": {
+      "auc_source": {
+       "mean": 73.53999999999999,
+       "min": 71.13999999999999,
+       "max": 75.36,
+       "std": 2.168962885805109,
+       "n": 3
+      },
+      "auc_target": {
+       "mean": 50.026666666666664,
+       "min": 43.82,
+       "max": 54.53999999999999,
+       "std": 5.556989592696147,
+       "n": 3
+      },
+      "pauc": {
+       "mean": 53.94736842105263,
+       "min": 52.78947368421053,
+       "max": 55.736842105263165,
+       "std": 1.57191416032296,
+       "n": 3
+      },
+      "machine_score": {
+       "mean": 57.46739327516639,
+       "min": 53.92425781035365,
+       "max": 60.27938743999001,
+       "std": 3.2400376313837485,
+       "n": 3
+      }
+     },
+     "sliderEmu": {
+      "auc_source": {
+       "mean": 66.02,
+       "min": 64.88,
+       "max": 67.78,
+       "std": 1.5462212002168394,
+       "n": 3
+      },
+      "auc_target": {
+       "mean": 49.626666666666665,
+       "min": 48.89999999999999,
+       "max": 50.540000000000006,
+       "std": 0.8357830659527301,
+       "n": 3
+      },
+      "pauc": {
+       "mean": 50.80701754385965,
+       "min": 50.68421052631579,
+       "max": 51.05263157894737,
+       "std": 0.21270799391196932,
+       "n": 3
+      },
+      "machine_score": {
+       "mean": 54.56087152477956,
+       "min": 54.181338333417614,
+       "max": 55.27922810993732,
+       "std": 0.6224479572495311,
+       "n": 3
+      }
+     },
+     "valveEmu": {
+      "auc_source": {
+       "mean": 57.86666666666667,
+       "min": 56.92,
+       "max": 59.33999999999999,
+       "std": 1.293109946343819,
+       "n": 3
+      },
+      "auc_target": {
+       "mean": 56.68000000000001,
+       "min": 55.82,
+       "max": 57.24,
+       "std": 0.7560423268574348,
+       "n": 3
+      },
+      "pauc": {
+       "mean": 49.66666666666667,
+       "min": 49.63157894736842,
+       "max": 49.684210526315795,
+       "std": 0.030386856273143165,
+       "n": 3
+      },
+      "machine_score": {
+       "mean": 54.484125677142416,
+       "min": 53.9467808648412,
+       "max": 55.09696694004779,
+       "std": 0.5787977085650525,
+       "n": 3
+      }
+     }
+    }
+   }
+  },
+  "eval": {
+   "MSE": {
+    "official_score": {
+     "mean": 59.46834717423421,
+     "min": 58.67436181217652,
+     "max": 60.32274268255732,
+     "std": 0.8258492070518663,
+     "n": 3
+    },
+    "machines": {
+     "ToyDrone": {
+      "auc_source": {
+       "mean": 74.26000000000002,
+       "min": 71.52000000000001,
+       "max": 77.66000000000001,
+       "std": 3.1227551937351725,
+       "n": 3
+      },
+      "auc_target": {
+       "mean": 42.28,
+       "min": 35.739999999999995,
+       "max": 46.38,
+       "std": 5.724299083730692,
+       "n": 3
+      },
+      "pauc": {
+       "mean": 54.26315789473684,
+       "min": 52.473684210526315,
+       "max": 56.00000000000001,
+       "std": 1.7637469558016923,
+       "n": 3
+      },
+      "machine_score": {
+       "mean": 53.81047333886937,
+       "min": 50.0720471739227,
+       "max": 55.75642432142904,
+       "std": 3.2384813336466935,
+       "n": 3
+      }
+     },
+     "ToothBrush": {
+      "auc_source": {
+       "mean": 63.07333333333334,
+       "min": 58.06,
+       "max": 67.64000000000001,
+       "std": 4.805593962595403,
+       "n": 3
+      },
+      "auc_target": {
+       "mean": 63.92,
+       "min": 55.00000000000001,
+       "max": 71.88,
+       "std": 8.480849014102297,
+       "n": 3
+      },
+      "pauc": {
+       "mean": 56.421052631578945,
+       "min": 54.421052631578945,
+       "max": 58.578947368421055,
+       "std": 2.0834395171462643,
+       "n": 3
+      },
+      "machine_score": {
+       "mean": 60.69636958269631,
+       "min": 58.028750087789135,
+       "max": 63.46761535232259,
+       "std": 2.72091301681003,
+       "n": 3
+      }
+     },
+     "SewingMachine": {
+      "auc_source": {
+       "mean": 65.81333333333332,
+       "min": 65.45999999999998,
+       "max": 66.17999999999999,
+       "std": 0.3601851375797423,
+       "n": 3
+      },
+      "auc_target": {
+       "mean": 61.40666666666667,
+       "min": 60.980000000000004,
+       "max": 61.620000000000005,
+       "std": 0.36950417228136084,
+       "n": 3
+      },
+      "pauc": {
+       "mean": 58.0,
+       "min": 57.631578947368425,
+       "max": 58.263157894736835,
+       "std": 0.32868410517885877,
+       "n": 3
+      },
+      "machine_score": {
+       "mean": 61.57534468916424,
+       "min": 61.1908695413113,
+       "max": 61.852727395560954,
+       "std": 0.34367942631292436,
+       "n": 3
+      }
+     },
+     "BlowerDustCollector": {
+      "auc_source": {
+       "mean": 71.58,
+       "min": 68.88000000000001,
+       "max": 73.94,
+       "std": 2.547076755812429,
+       "n": 3
+      },
+      "auc_target": {
+       "mean": 88.00666666666666,
+       "min": 87.84,
+       "max": 88.22,
+       "std": 0.19425069712444487,
+       "n": 3
+      },
+      "pauc": {
+       "mean": 62.526315789473685,
+       "min": 60.0,
+       "max": 63.94736842105263,
+       "std": 2.1935437878078625,
+       "n": 3
+      },
+      "machine_score": {
+       "mean": 72.57748472001373,
+       "min": 70.55508750484177,
+       "max": 73.84745939517187,
+       "std": 1.7704612181857036,
+       "n": 3
+      }
+     },
+     "Sander": {
+      "auc_source": {
+       "mean": 66.52666666666667,
+       "min": 66.22,
+       "max": 67.02,
+       "std": 0.4314317249963557,
+       "n": 3
+      },
+      "auc_target": {
+       "mean": 45.06,
+       "min": 43.82,
+       "max": 46.26,
+       "std": 1.2204917041913874,
+       "n": 3
+      },
+      "pauc": {
+       "mean": 51.08771929824562,
+       "min": 50.78947368421053,
+       "max": 51.473684210526315,
+       "std": 0.35043832202523034,
+       "n": 3
+      },
+      "machine_score": {
+       "mean": 52.81400194703604,
+       "min": 52.17179449655649,
+       "max": 53.60467334882947,
+       "std": 0.7278850252289747,
+       "n": 3
+      }
+     }
+    }
+   },
+   "MAHALA": {
+    "official_score": {
+     "mean": 55.276272939576835,
+     "min": 55.09621809552041,
+     "max": 55.543424442970526,
+     "std": 0.23598252128219727,
+     "n": 3
+    },
+    "machines": {
+     "ToyDrone": {
+      "auc_source": {
+       "mean": 75.18666666666667,
+       "min": 72.92,
+       "max": 78.44000000000001,
+       "std": 2.889244422566801,
+       "n": 3
+      },
+      "auc_target": {
+       "mean": 47.62666666666667,
+       "min": 41.620000000000005,
+       "max": 52.42,
+       "std": 5.501284698443929,
+       "n": 3
+      },
+      "pauc": {
+       "mean": 58.59649122807018,
+       "min": 57.94736842105264,
+       "max": 59.73684210526316,
+       "std": 0.9907233616488043,
+       "n": 3
+      },
+      "machine_score": {
+       "mean": 58.24790362593141,
+       "min": 55.57032005328832,
+       "max": 60.85950004571367,
+       "std": 2.645207359797181,
+       "n": 3
+      }
+     },
+     "ToothBrush": {
+      "auc_source": {
+       "mean": 50.67333333333333,
+       "min": 47.040000000000006,
+       "max": 54.699999999999996,
+       "std": 3.845118116954705,
+       "n": 3
+      },
+      "auc_target": {
+       "mean": 41.940000000000005,
+       "min": 39.84000000000001,
+       "max": 44.35999999999999,
+       "std": 2.2769277546729403,
+       "n": 3
+      },
+      "pauc": {
+       "mean": 52.824561403508774,
+       "min": 51.21052631578947,
+       "max": 54.0,
+       "std": 1.4455331266747036,
+       "n": 3
+      },
+      "machine_score": {
+       "mean": 47.92060359358596,
+       "min": 46.49990512356058,
+       "max": 49.32023214022558,
+       "std": 1.4102815592945375,
+       "n": 3
+      }
+     },
+     "SewingMachine": {
+      "auc_source": {
+       "mean": 58.68000000000001,
+       "min": 57.879999999999995,
+       "max": 60.10000000000001,
+       "std": 1.2330450113438722,
+       "n": 3
+      },
+      "auc_target": {
+       "mean": 44.86666666666667,
+       "min": 43.86,
+       "max": 46.5,
+       "std": 1.4272117338830048,
+       "n": 3
+      },
+      "pauc": {
+       "mean": 50.19298245614035,
+       "min": 49.684210526315795,
+       "max": 51.1578947368421,
+       "std": 0.8360528110486886,
+       "n": 3
+      },
+      "machine_score": {
+       "mean": 50.611490149616074,
+       "min": 50.36032431243705,
+       "max": 50.92546847533635,
+       "std": 0.2877603825274537,
+       "n": 3
+      }
+     },
+     "BlowerDustCollector": {
+      "auc_source": {
+       "mean": 69.67333333333333,
+       "min": 67.24,
+       "max": 72.34,
+       "std": 2.557994005726627,
+       "n": 3
+      },
+      "auc_target": {
+       "mean": 87.87333333333332,
+       "min": 86.97999999999999,
+       "max": 88.46,
+       "std": 0.7862145593496324,
+       "n": 3
+      },
+      "pauc": {
+       "mean": 63.89473684210527,
+       "min": 61.21052631578947,
+       "max": 66.21052631578948,
+       "std": 2.5202778723816626,
+       "n": 3
+      },
+      "machine_score": {
+       "mean": 72.47613103345881,
+       "min": 70.56548216554081,
+       "max": 74.50197410398012,
+       "std": 1.970772557548045,
+       "n": 3
+      }
+     },
+     "Sander": {
+      "auc_source": {
+       "mean": 70.32000000000001,
+       "min": 69.80000000000001,
+       "max": 71.03999999999999,
+       "std": 0.6437390775772335,
+       "n": 3
+      },
+      "auc_target": {
+       "mean": 45.28000000000001,
+       "min": 44.88000000000001,
+       "max": 45.540000000000006,
+       "std": 0.3515679166249361,
+       "n": 3
+      },
+      "pauc": {
+       "mean": 49.6140350877193,
+       "min": 49.42105263157895,
+       "max": 49.78947368421053,
+       "std": 0.18483603075180027,
+       "n": 3
+      },
+      "machine_score": {
+       "mean": 53.13331898539192,
+       "min": 52.85714929181554,
+       "max": 53.45701072860374,
+       "std": 0.302741134862058,
+       "n": 3
+      }
+     }
+    }
+   }
+  }
+ },
+ "per_seed": {
+  "dev": {
+   "MSE": {
+    "13711": {
+     "official_score": 55.72140132338149,
+     "machines": {
+      "ToyCar": {
+       "auc_source": 75.33999999999999,
+       "auc_target": 38.84,
+       "pauc": 54.315789473684205,
+       "machine_score": 52.23689955619316
+      },
+      "ToyCarEmu": {
+       "auc_source": 75.9,
+       "auc_target": 64.80000000000001,
+       "pauc": 57.73684210526315,
+       "machine_score": 65.32063643647489
+      },
+      "bearingEmu": {
+       "auc_source": 64.02,
+       "auc_target": 61.260000000000005,
+       "pauc": 59.68421052631578,
+       "machine_score": 61.60311727350914
+      },
+      "fan": {
+       "auc_source": 60.940000000000005,
+       "auc_target": 48.58,
+       "pauc": 53.368421052631575,
+       "machine_score": 53.82917564341092
+      },
+      "gearboxEmu": {
+       "auc_source": 64.62,
+       "auc_target": 34.160000000000004,
+       "pauc": 49.84210526315789,
+       "machine_score": 46.28740470775022
+      },
+      "sliderEmu": {
+       "auc_source": 65.75999999999999,
+       "auc_target": 44.92,
+       "pauc": 50.89473684210526,
+       "machine_score": 52.523759179061756
+      },
+      "valveEmu": {
+       "auc_source": 68.99,
+       "auc_target": 69.06,
+       "pauc": 55.00000000000001,
+       "machine_score": 63.617501470438356
+      }
+     }
+    },
+    "13712": {
+     "official_score": 57.049586335205696,
+     "machines": {
+      "ToyCar": {
+       "auc_source": 74.6,
+       "auc_target": 38.24,
+       "pauc": 54.368421052631575,
+       "machine_score": 51.770121079075786
+      },
+      "ToyCarEmu": {
+       "auc_source": 76.32,
+       "auc_target": 54.96000000000001,
+       "pauc": 55.421052631578945,
+       "machine_score": 60.80079385122108
+      },
+      "bearingEmu": {
+       "auc_source": 63.67999999999999,
+       "auc_target": 61.75999999999999,
+       "pauc": 60.89473684210527,
+       "machine_score": 62.089937486551364
+      },
+      "fan": {
+       "auc_source": 61.6,
+       "auc_target": 47.06,
+       "pauc": 53.421052631578945,
+       "machine_score": 53.378458941898906
+      },
+      "gearboxEmu": {
+       "auc_source": 67.3,
+       "auc_target": 48.86,
+       "pauc": 50.94736842105263,
+       "machine_score": 54.591530231946614
+      },
+      "sliderEmu": {
+       "auc_source": 67.17999999999999,
+       "auc_target": 45.76,
+       "pauc": 50.78947368421053,
+       "machine_score": 53.16542644566313
+      },
+      "valveEmu": {
+       "auc_source": 74.58,
+       "auc_target": 72.58,
+       "pauc": 56.42105263157895,
+       "machine_score": 66.79996773450254
+      }
+     }
+    },
+    "13713": {
+     "official_score": 57.17926289584126,
+     "machines": {
+      "ToyCar": {
+       "auc_source": 73.92,
+       "auc_target": 37.480000000000004,
+       "pauc": 54.10526315789473,
+       "machine_score": 51.114704989480494
+      },
+      "ToyCarEmu": {
+       "auc_source": 73.42,
+       "auc_target": 67.38,
+       "pauc": 59.94736842105263,
+       "machine_score": 66.45583109507031
+      },
+      "bearingEmu": {
+       "auc_source": 60.040000000000006,
+       "auc_target": 59.400000000000006,
+       "pauc": 59.473684210526315,
+       "machine_score": 59.63652837809399
+      },
+      "fan": {
+       "auc_source": 60.53999999999999,
+       "auc_target": 46.71999999999999,
+       "pauc": 53.21052631578947,
+       "machine_score": 52.895697185540634
+      },
+      "gearboxEmu": {
+       "auc_source": 67.94,
+       "auc_target": 50.66,
+       "pauc": 53.89473684210526,
+       "machine_score": 56.58989679114295
+      },
+      "sliderEmu": {
+       "auc_source": 68.26,
+       "auc_target": 46.040000000000006,
+       "pauc": 51.0,
+       "machine_score": 53.592526269310326
+      },
+      "valveEmu": {
+       "auc_source": 69.04,
+       "auc_target": 68.17999999999999,
+       "pauc": 54.736842105263165,
+       "machine_score": 63.26358427653915
+      }
+     }
+    }
+   },
+   "MAHALA": {
+    "13711": {
+     "official_score": 57.08301904956764,
+     "machines": {
+      "ToyCar": {
+       "auc_source": 76.36,
+       "auc_target": 51.42,
+       "pauc": 56.99999999999999,
+       "machine_score": 59.89529454130652
+      },
+      "ToyCarEmu": {
+       "auc_source": 69.89999999999999,
+       "auc_target": 73.1,
+       "pauc": 52.68421052631579,
+       "machine_score": 63.874552168570816
+      },
+      "bearingEmu": {
+       "auc_source": 67.10000000000001,
+       "auc_target": 61.519999999999996,
+       "pauc": 59.631578947368425,
+       "machine_score": 62.594355449899275
+      },
+      "fan": {
+       "auc_source": 60.55999999999999,
+       "auc_target": 47.86,
+       "pauc": 52.84210526315789,
+       "machine_score": 53.256523418770584
+      },
+      "gearboxEmu": {
+       "auc_source": 71.13999999999999,
+       "auc_target": 43.82,
+       "pauc": 53.315789473684205,
+       "machine_score": 53.92425781035365
+      },
+      "sliderEmu": {
+       "auc_source": 65.4,
+       "auc_target": 48.89999999999999,
+       "pauc": 51.05263157894737,
+       "machine_score": 54.22204813098373
+      },
+      "valveEmu": {
+       "auc_source": 56.92,
+       "auc_target": 55.82,
+       "pauc": 49.684210526315795,
+       "machine_score": 53.9467808648412
+      }
+     }
+    },
+    "13712": {
+     "official_score": 57.54438724772372,
+     "machines": {
+      "ToyCar": {
+       "auc_source": 76.54,
+       "auc_target": 54.44,
+       "pauc": 57.8421052631579,
+       "machine_score": 61.57337901824453
+      },
+      "ToyCarEmu": {
+       "auc_source": 71.96000000000001,
+       "auc_target": 60.30000000000001,
+       "pauc": 53.94736842105263,
+       "machine_score": 61.20332778327883
+      },
+      "bearingEmu": {
+       "auc_source": 67.74,
+       "auc_target": 64.2,
+       "pauc": 60.21052631578947,
+       "machine_score": 63.90178940653207
+      },
+      "fan": {
+       "auc_source": 60.419999999999995,
+       "auc_target": 44.580000000000005,
+       "pauc": 52.05263157894737,
+       "machine_score": 51.55195508560645
+      },
+      "gearboxEmu": {
+       "auc_source": 75.36,
+       "auc_target": 51.72,
+       "pauc": 52.78947368421053,
+       "machine_score": 58.19853457515549
+      },
+      "sliderEmu": {
+       "auc_source": 64.88,
+       "auc_target": 49.44,
+       "pauc": 50.68421052631579,
+       "machine_score": 54.181338333417614
+      },
+      "valveEmu": {
+       "auc_source": 57.34,
+       "auc_target": 56.98000000000001,
+       "pauc": 49.63157894736842,
+       "machine_score": 54.40862922653825
+      }
+     }
+    },
+    "13713": {
+     "official_score": 58.002673241360434,
+     "machines": {
+      "ToyCar": {
+       "auc_source": 75.46,
+       "auc_target": 53.2,
+       "pauc": 57.15789473684211,
+       "machine_score": 60.55169558361666
+      },
+      "ToyCarEmu": {
+       "auc_source": 68.86,
+       "auc_target": 71.14,
+       "pauc": 54.315789473684205,
+       "machine_score": 63.84355959723461
+      },
+      "bearingEmu": {
+       "auc_source": 62.47999999999999,
+       "auc_target": 61.80000000000001,
+       "pauc": 60.31578947368421,
+       "machine_score": 61.51857615509558
+      },
+      "fan": {
+       "auc_source": 56.66,
+       "auc_target": 46.72,
+       "pauc": 52.05263157894737,
+       "machine_score": 51.489267549404794
+      },
+      "gearboxEmu": {
+       "auc_source": 74.11999999999999,
+       "auc_target": 54.53999999999999,
+       "pauc": 55.736842105263165,
+       "machine_score": 60.27938743999001
+      },
+      "sliderEmu": {
+       "auc_source": 67.78,
+       "auc_target": 50.540000000000006,
+       "pauc": 50.68421052631579,
+       "machine_score": 55.27922810993732
+      },
+      "valveEmu": {
+       "auc_source": 59.33999999999999,
+       "auc_target": 57.24,
+       "pauc": 49.684210526315795,
+       "machine_score": 55.09696694004779
+      }
+     }
+    }
+   }
+  },
+  "eval": {
+   "MSE": {
+    "13711": {
+     "official_score": 59.40793702796879,
+     "machines": {
+      "ToyDrone": {
+       "auc_source": 73.60000000000002,
+       "auc_target": 44.72,
+       "pauc": 56.00000000000001,
+       "machine_score": 55.75642432142904
+      },
+      "ToothBrush": {
+       "auc_source": 63.519999999999996,
+       "auc_target": 55.00000000000001,
+       "pauc": 56.263157894736835,
+       "machine_score": 58.028750087789135
+      },
+      "SewingMachine": {
+       "auc_source": 66.17999999999999,
+       "auc_target": 61.620000000000005,
+       "pauc": 58.263157894736835,
+       "machine_score": 61.852727395560954
+      },
+      "BlowerDustCollector": {
+       "auc_source": 68.88000000000001,
+       "auc_target": 88.22,
+       "pauc": 60.0,
+       "machine_score": 70.55508750484177
+      },
+      "Sander": {
+       "auc_source": 67.02,
+       "auc_target": 46.26,
+       "pauc": 51.473684210526315,
+       "machine_score": 53.60467334882947
+      }
+     }
+    },
+    "13712": {
+     "official_score": 58.67436181217652,
+     "machines": {
+      "ToyDrone": {
+       "auc_source": 77.66000000000001,
+       "auc_target": 35.739999999999995,
+       "pauc": 52.473684210526315,
+       "machine_score": 50.0720471739227
+      },
+      "ToothBrush": {
+       "auc_source": 58.06,
+       "auc_target": 71.88,
+       "pauc": 54.421052631578945,
+       "machine_score": 60.59274330797721
+      },
+      "SewingMachine": {
+       "auc_source": 65.8,
+       "auc_target": 61.620000000000005,
+       "pauc": 58.10526315789474,
+       "machine_score": 61.68243713062047
+      },
+      "BlowerDustCollector": {
+       "auc_source": 73.94,
+       "auc_target": 87.84,
+       "pauc": 63.63157894736842,
+       "machine_score": 73.84745939517187
+      },
+      "Sander": {
+       "auc_source": 66.22,
+       "auc_target": 45.1,
+       "pauc": 50.78947368421053,
+       "machine_score": 52.665537995722154
+      }
+     }
+    },
+    "13713": {
+     "official_score": 60.32274268255732,
+     "machines": {
+      "ToyDrone": {
+       "auc_source": 71.52000000000001,
+       "auc_target": 46.38,
+       "pauc": 54.315789473684205,
+       "machine_score": 55.60294852125637
+      },
+      "ToothBrush": {
+       "auc_source": 67.64000000000001,
+       "auc_target": 64.88000000000001,
+       "pauc": 58.578947368421055,
+       "machine_score": 63.46761535232259
+      },
+      "SewingMachine": {
+       "auc_source": 65.45999999999998,
+       "auc_target": 60.980000000000004,
+       "pauc": 57.631578947368425,
+       "machine_score": 61.1908695413113
+      },
+      "BlowerDustCollector": {
+       "auc_source": 71.92,
+       "auc_target": 87.96,
+       "pauc": 63.94736842105263,
+       "machine_score": 73.32990726002757
+      },
+      "Sander": {
+       "auc_source": 66.34,
+       "auc_target": 43.82,
+       "pauc": 51.0,
+       "machine_score": 52.17179449655649
+      }
+     }
+    }
+   },
+   "MAHALA": {
+    "13711": {
+     "official_score": 55.18917628023956,
+     "machines": {
+      "ToyDrone": {
+       "auc_source": 74.2,
+       "auc_target": 52.42,
+       "pauc": 59.73684210526316,
+       "machine_score": 60.85950004571367
+      },
+      "ToothBrush": {
+       "auc_source": 50.279999999999994,
+       "auc_target": 39.84000000000001,
+       "pauc": 51.21052631578947,
+       "machine_score": 46.49990512356058
+      },
+      "SewingMachine": {
+       "auc_source": 60.10000000000001,
+       "auc_target": 44.24,
+       "pauc": 49.73684210526316,
+       "machine_score": 50.54867766107483
+      },
+      "BlowerDustCollector": {
+       "auc_source": 67.24,
+       "auc_target": 88.46,
+       "pauc": 61.21052631578947,
+       "machine_score": 70.56548216554081
+      },
+      "Sander": {
+       "auc_source": 71.03999999999999,
+       "auc_target": 45.540000000000006,
+       "pauc": 49.78947368421053,
+       "machine_score": 53.45701072860374
+      }
+     }
+    },
+    "13712": {
+     "official_score": 55.09621809552041,
+     "machines": {
+      "ToyDrone": {
+       "auc_source": 78.44000000000001,
+       "auc_target": 41.620000000000005,
+       "pauc": 58.10526315789474,
+       "machine_score": 55.57032005328832
+      },
+      "ToothBrush": {
+       "auc_source": 47.040000000000006,
+       "auc_target": 44.35999999999999,
+       "pauc": 53.26315789473684,
+       "machine_score": 47.94167351697172
+      },
+      "SewingMachine": {
+       "auc_source": 57.879999999999995,
+       "auc_target": 46.5,
+       "pauc": 49.684210526315795,
+       "machine_score": 50.92546847533635
+      },
+      "BlowerDustCollector": {
+       "auc_source": 72.34,
+       "auc_target": 88.17999999999999,
+       "pauc": 66.21052631578948,
+       "machine_score": 74.50197410398012
+      },
+      "Sander": {
+       "auc_source": 70.12,
+       "auc_target": 45.42,
+       "pauc": 49.42105263157895,
+       "machine_score": 53.08579693575648
+      }
+     }
+    },
+    "13713": {
+     "official_score": 55.543424442970526,
+     "machines": {
+      "ToyDrone": {
+       "auc_source": 72.92,
+       "auc_target": 48.84,
+       "pauc": 57.94736842105264,
+       "machine_score": 58.31389077879223
+      },
+      "ToothBrush": {
+       "auc_source": 54.699999999999996,
+       "auc_target": 41.620000000000005,
+       "pauc": 54.0,
+       "machine_score": 49.32023214022558
+      },
+      "SewingMachine": {
+       "auc_source": 58.06000000000001,
+       "auc_target": 43.86,
+       "pauc": 51.1578947368421,
+       "machine_score": 50.36032431243705
+      },
+      "BlowerDustCollector": {
+       "auc_source": 69.44,
+       "auc_target": 86.97999999999999,
+       "pauc": 64.26315789473685,
+       "machine_score": 72.36093683085552
+      },
+      "Sander": {
+       "auc_source": 69.80000000000001,
+       "auc_target": 44.88000000000001,
+       "pauc": 49.63157894736842,
+       "machine_score": 52.85714929181554
+      }
+     }
+    }
+   }
+  }
+ },
+ "seeds_requested": [
+  13711,
+  13712,
+  13713,
+  13714,
+  13715
+ ],
+ "seeds_complete": {
+  "dev": {
+   "MSE": [
+    13711,
+    13712,
+    13713
+   ],
+   "MAHALA": [
+    13711,
+    13712,
+    13713
+   ]
+  },
+  "eval": {
+   "MSE": [
+    13711,
+    13712,
+    13713
+   ],
+   "MAHALA": [
+    13711,
+    13712,
+    13713
+   ]
+  }
+ },
+ "published": {
+  "dev_official_score": {
+   "MSE": 56.66,
+   "MAHALA": 57.66,
+   "sources": [
+    "https://www.merl.com/publications/docs/TR2026-100.pdf (Table 5, Total)",
+    "harmonic mean of the per-machine averages on the task page (56.663 / 57.656)"
+   ]
+  },
+  "eval_official_score": {
+   "MSE": 59.80289616592438,
+   "MAHALA": 54.76277174340481,
+   "source": "https://dcase.community/challenge2026/task-first-shot-unsupervised-anomalous-sound-detection-for-machine-condition-monitoring-results"
+  },
+  "dev_per_machine_task_page": {
+   "source": "https://dcase.community/challenge2026/task-first-shot-unsupervised-anomalous-sound-detection-for-machine-condition-monitoring",
+   "note": "organisers' averages and standard deviations; number of runs not stated",
+   "values": {
+    "ToyCarEmu": {
+     "AUC_source_ave": {
+      "MAHALA": 69.49,
+      "MSE": 69.62
+     },
+     "AUC_source_std": {
+      "MAHALA": 1.71,
+      "MSE": 9.95
+     },
+     "AUC_target_ave": {
+      "MAHALA": 66.62,
+      "MSE": 61.2
+     },
+     "AUC_target_std": {
+      "MAHALA": 6.74,
+      "MSE": 6.34
+     },
+     "pAUC_ave": {
+      "MAHALA": 53.47,
+      "MSE": 55.89
+     },
+     "pAUC_std": {
+      "MAHALA": 2.28,
+      "MSE": 3.64
+     }
+    },
+    "ToyCar": {
+     "AUC_source_ave": {
+      "MAHALA": 77.28,
+      "MSE": 75.62
+     },
+     "AUC_source_std": {
+      "MAHALA": 1.57,
+      "MSE": 1.98
+     },
+     "AUC_target_ave": {
+      "MAHALA": 53.17,
+      "MSE": 37.87
+     },
+     "AUC_target_std": {
+      "MAHALA": 2.98,
+      "MSE": 1.37
+     },
+     "pAUC_ave": {
+      "MAHALA": 58.25,
+      "MSE": 54.03
+     },
+     "pAUC_std": {
+      "MAHALA": 0.53,
+      "MSE": 0.7
+     }
+    },
+    "bearingEmu": {
+     "AUC_source_ave": {
+      "MAHALA": 65.92,
+      "MSE": 62.34
+     },
+     "AUC_source_std": {
+      "MAHALA": 1.74,
+      "MSE": 1.09
+     },
+     "AUC_target_ave": {
+      "MAHALA": 62.28,
+      "MSE": 59.56
+     },
+     "AUC_target_std": {
+      "MAHALA": 1.31,
+      "MSE": 0.83
+     },
+     "pAUC_ave": {
+      "MAHALA": 60.42,
+      "MSE": 59.85
+     },
+     "pAUC_std": {
+      "MAHALA": 0.37,
+      "MSE": 0.23
+     }
+    },
+    "fan": {
+     "AUC_source_ave": {
+      "MAHALA": 60.0,
+      "MSE": 61.45
+     },
+     "AUC_source_std": {
+      "MAHALA": 4.09,
+      "MSE": 0.66
+     },
+     "AUC_target_ave": {
+      "MAHALA": 45.09,
+      "MSE": 46.94
+     },
+     "AUC_target_std": {
+      "MAHALA": 1.76,
+      "MSE": 0.52
+     },
+     "pAUC_ave": {
+      "MAHALA": 52.29,
+      "MSE": 53.33
+     },
+     "pAUC_std": {
+      "MAHALA": 0.32,
+      "MSE": 0.37
+     }
+    },
+    "gearboxEmu": {
+     "AUC_source_ave": {
+      "MAHALA": 74.48,
+      "MSE": 68.23
+     },
+     "AUC_source_std": {
+      "MAHALA": 2.01,
+      "MSE": 1.71
+     },
+     "AUC_target_ave": {
+      "MAHALA": 52.74,
+      "MSE": 49.78
+     },
+     "AUC_target_std": {
+      "MAHALA": 1.9,
+      "MSE": 0.75
+     },
+     "pAUC_ave": {
+      "MAHALA": 53.97,
+      "MSE": 52.94
+     },
+     "pAUC_std": {
+      "MAHALA": 0.59,
+      "MSE": 0.69
+     }
+    },
+    "sliderEmu": {
+     "AUC_source_ave": {
+      "MAHALA": 66.36,
+      "MSE": 67.25
+     },
+     "AUC_source_std": {
+      "MAHALA": 0.45,
+      "MSE": 1.11
+     },
+     "AUC_target_ave": {
+      "MAHALA": 49.18,
+      "MSE": 45.05
+     },
+     "AUC_target_std": {
+      "MAHALA": 0.51,
+      "MSE": 0.95
+     },
+     "pAUC_ave": {
+      "MAHALA": 50.36,
+      "MSE": 50.38
+     },
+     "pAUC_std": {
+      "MAHALA": 0.17,
+      "MSE": 0.4
+     }
+    },
+    "valveEmu": {
+     "AUC_source_ave": {
+      "MAHALA": 56.6,
+      "MSE": 67.74
+     },
+     "AUC_source_std": {
+      "MAHALA": 1.39,
+      "MSE": 1.45
+     },
+     "AUC_target_ave": {
+      "MAHALA": 56.5,
+      "MSE": 68.78
+     },
+     "AUC_target_std": {
+      "MAHALA": 1.49,
+      "MSE": 1.03
+     },
+     "pAUC_ave": {
+      "MAHALA": 50.2,
+      "MSE": 55.08
+     },
+     "pAUC_std": {
+      "MAHALA": 0.7,
+      "MSE": 0.8
+     }
+    }
+   }
+  },
+  "results_page_per_machine": {
+   "note": "results page columns 'AUC' and 'pAUC'. On the development machines 'AUC' equals the mean of the task-page source and target AUC averages; the page does not define it, so this is not confirmed for the evaluation machines",
+   "values": {
+    "MSE": {
+     "ToyDrone": {
+      "AUC": "56.50",
+      "pAUC": "55.11"
+     },
+     "ToothBrush": {
+      "AUC": "61.57",
+      "pAUC": "59.79"
+     },
+     "SewingMachine": {
+      "AUC": "63.08",
+      "pAUC": "58.11"
+     },
+     "Sander": {
+      "AUC": "53.18",
+      "pAUC": "50.89"
+     },
+     "BlowerDustCollector": {
+      "AUC": "77.80",
+      "pAUC": "61.79"
+     },
+     "fan": {
+      "AUC": "54.20",
+      "pAUC": "53.33"
+     },
+     "gearboxEmu": {
+      "AUC": "59.01",
+      "pAUC": "52.94"
+     },
+     "bearingEmu": {
+      "AUC": "60.95",
+      "pAUC": "59.85"
+     },
+     "sliderEmu": {
+      "AUC": "56.15",
+      "pAUC": "50.38"
+     },
+     "ToyCarEmu": {
+      "AUC": "65.41",
+      "pAUC": "55.89"
+     },
+     "ToyCar": {
+      "AUC": "56.75",
+      "pAUC": "54.03"
+     },
+     "valveEmu": {
+      "AUC": "68.26",
+      "pAUC": "55.08"
+     }
+    },
+    "MAHALA": {
+     "ToyDrone": {
+      "AUC": "62.18",
+      "pAUC": "59.26"
+     },
+     "ToothBrush": {
+      "AUC": "41.56",
+      "pAUC": "52.79"
+     },
+     "SewingMachine": {
+      "AUC": "50.73",
+      "pAUC": "50.58"
+     },
+     "Sander": {
+      "AUC": "54.80",
+      "pAUC": "49.47"
+     },
+     "BlowerDustCollector": {
+      "AUC": "76.20",
+      "pAUC": "63.89"
+     },
+     "fan": {
+      "AUC": "52.55",
+      "pAUC": "52.29"
+     },
+     "gearboxEmu": {
+      "AUC": "63.61",
+      "pAUC": "53.97"
+     },
+     "bearingEmu": {
+      "AUC": "64.10",
+      "pAUC": "60.42"
+     },
+     "sliderEmu": {
+      "AUC": "57.77",
+      "pAUC": "50.36"
+     },
+     "ToyCarEmu": {
+      "AUC": "68.06",
+      "pAUC": "53.47"
+     },
+     "ToyCar": {
+      "AUC": "65.22",
+      "pAUC": "58.25"
+     },
+     "valveEmu": {
+      "AUC": "56.55",
+      "pAUC": "50.20"
+     }
+    }
+   }
+  }
+ },
+ "scorer_check": {
+  "max_abs_gap_repo_vs_official_points": 4.263256414560601e-14,
+  "note": "scripts/section_score.py against the official evaluator on every scored CSV"
+ },
+ "settings": {
+  "baseline": "nttcslab/dcase2023_task2_baseline_ae tag v5.3.0",
+  "config": "baseline.yaml unchanged (128 mels, 5 frames, n_fft 1024, hop 512, batch 256, 100 epochs, Adam lr 0.001, validation 10%)",
+  "input": "near-mic channel only (mono=False -> channel 0, as the official scripts)",
+  "patches": [
+   "batched data loading (__getitems__ + identity collate): same batches, checked equal",
+   "torch.autograd.set_detect_anomaly off (a debug check; 1-epoch losses identical)",
+   "matplotlib boxplot keyword renamed labels->tick_labels (plots only)"
+  ],
+  "training_device": [
+   "cpu"
+  ],
+  "threads_per_job": 2
+ },
+ "versions": {
+  "python": "3.11.15",
+  "torch": "2.4.0+cu124",
+  "numpy": "1.26.4",
+  "scikit_learn": "1.9.1",
+  "librosa": "0.11.0",
+  "baseline_commit": "f44242ec1f78f6cc34f53f43fb88be1ce5d13d47",
+  "evaluator_commit": "f6a94a2b5e614a9626c9d1ccff6df0705e6aaa75"
+ },
+ "data": {
+  "zenodo": {
+   "dev": "https://zenodo.org/records/19336329",
+   "additional_train": "https://zenodo.org/records/20151556",
+   "eval_test": "https://zenodo.org/records/20437238"
+  },
+  "toycar_file": "dev_ToyCar_r2.zip (replaces dev_ToyCar.zip; ToyCarEmu is a separate machine)",
+  "md5": {
+   "dev_fan.zip": {
+    "expected": "58b79bac4b05bf14a11e9d53e6cdfae9",
+    "ok": true
+   },
+   "dev_ToyCar_r2.zip": {
+    "expected": "353201db217e25377a7e7eccf9c1c8a7",
+    "ok": true
+   },
+   "dev_valveEmu.zip": {
+    "expected": "f7f74e59773eefa512f24625d88d58f0",
+    "ok": true
+   },
+   "dev_gearboxEmu.zip": {
+    "expected": "21ef8b6dea66472bc4e7c91a175efdb7",
+    "ok": true
+   },
+   "dev_ToyCarEmu.zip": {
+    "expected": "187b0b3f84d2452d8944d5c831305f15",
+    "ok": true
+   },
+   "dev_sliderEmu.zip": {
+    "expected": "1cbc87a09883a1aa05a6b2a4308efb83",
+    "ok": true
+   },
+   "dev_bearingEmu.zip": {
+    "expected": "82c2d04c5f48d09842152c34ef273667",
+    "ok": true
+   },
+   "eval_data_ToyDrone_train.zip": {
+    "expected": "af3e4040ef7c67d7ee920608d0c38d82",
+    "ok": true
+   },
+   "eval_data_Sander_train.zip": {
+    "expected": "6cbcfbc65a09c4f3d00b9a55c50502ec",
+    "ok": true
+   },
+   "eval_data_SewingMachine_train.zip": {
+    "expected": "74d08cacba3da88753badd69d19e577b",
+    "ok": true
+   },
+   "eval_data_BlowerDustCollector_train.zip": {
+    "expected": "e79342948772cf51e50ff601cd9621f3",
+    "ok": true
+   },
+   "eval_data_ToothBrush_train.zip": {
+    "expected": "6fa5f81796b5d37b3ed24bb8eff2ea25",
+    "ok": true
+   },
+   "eval_data_BlowerDustCollector_test.zip": {
+    "expected": "ec90d56f189e84e6430fb2878c59cb84",
+    "ok": true
+   },
+   "eval_data_ToothBrush_test.zip": {
+    "expected": "987395506fbb48c570d5d26babcab05e",
+    "ok": true
+   },
+   "eval_data_Sander_test.zip": {
+    "expected": "05f81c9a80e91c7b3cea15f8e8559b44",
+    "ok": true
+   },
+   "eval_data_ToyDrone_test.zip": {
+    "expected": "b36102371c188b630d201d443a00bab2",
+    "ok": true
+   },
+   "eval_data_SewingMachine_test.zip": {
+    "expected": "f0a1a96b48006c301e8cec25e9214046",
+    "ok": true
+   }
+  },
+  "licence": "CC BY-NC-SA 4.0 (audio not redistributed)"
+ },
+ "hardware": {
+  "gpu_on_node": {
+   "name": "NVIDIA A100-SXM4-40GB",
+   "memory_total": "40960 MiB"
+  },
+  "note": "training ran on CPU: the GPU was shared with another job and the tiny autoencoder was latency-bound there (about 30 s per epoch on GPU against 9 s on 2 CPU threads)"
+ },
+ "jobs": {
+  "n": 36,
+  "failed": [],
+  "seconds_per_job": {
+   "mean": 1231.111111111111,
+   "min": 631,
+   "max": 2232,
+   "std": 314.6144831629228,
+   "n": 36
+  },
+  "sum_job_seconds": 44320,
+  "wall_clock_minutes": 302.4,
+  "parallel_jobs": "4 at first; 2 from about 70 minutes in, when the node was CPU-overloaded"
+ }
+}

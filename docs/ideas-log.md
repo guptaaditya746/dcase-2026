@@ -142,7 +142,18 @@ The repo has no trained audio model yet. So the first job is to do one real task
 
 ## Tried: worked
 
-No benchmark runs yet. Record the idea, score change, uncertainty and run link here.
+### Reproduce the official Task 2 baseline and scorer on real data (To-try idea 1), December 2026
+**Outcome: reproduced.** The official autoencoder baseline (tag v5.3.0), retrained on the real data and scored with the official evaluator, lands within the 1.5-point rule on both sets and in both modes. Seed mean of 3 seeds, official score in %:
+
+| Set | MSE: ours / published | Mahalanobis: ours / published |
+|---|---|---|
+| development | 56.65 / 56.66 | 57.54 / 57.66 |
+| evaluation | 59.47 / 59.80 | 55.28 / 54.76 |
+
+- **Uncertainty.** Seed ranges: development 55.72 to 57.18 (MSE) and 57.08 to 58.00 (Mahalanobis); evaluation 58.67 to 60.32 (MSE) and 55.10 to 55.54 (Mahalanobis). Only 3 of the planned 5 seeds ran (node CPU overload, then the stop time).
+- **Scorer.** `scripts/section_score.py` now follows the official rules (ties get half credit, McClish-standardised pAUC). Largest difference from the official evaluator on every scored CSV: about 4e-14 points.
+- **Lesson for the next ideas.** The better mode on development (Mahalanobis) is the worse one on evaluation, and single machines move by several points between seeds. Use several seeds, and do not trust a small development gain.
+- Evidence: [results/task2_baseline.json](../results/task2_baseline.json), [chart](figures/task2_baseline.png), [experiment log](experiment-log.md), [findings](findings.md).
 
 ## Tried: did not work (and why)
 

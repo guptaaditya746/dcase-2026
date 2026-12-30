@@ -24,7 +24,7 @@ flowchart LR
 
 ## 60-second pitch
 
-> DCASE is a yearly challenge on machine listening. For 2026 I wrote a study plan for all seven tasks, but I have not trained an audio model yet. I focused on Task 2: detecting broken machines from sound, when the recording conditions change. Its score is a harmonic mean of three numbers per machine: AUC on the usual condition, AUC on the new condition, and a partial AUC that looks only at the strictest normal clips. Before trusting any model, I tested the scorer on made-up cases where I know the answer. Perfect ranking gives 1.0, reversed ranking gives 0.0, and a single tie drops the score to 0.886. That test showed a real gap: my scorer counts ties as misses and does not standardise the partial AUC like scikit-learn does. So my numbers are not yet comparable with the official ones. The lesson: test the metric before the model.
+> DCASE is a yearly challenge on machine listening. For 2026 I focused on Task 2: detecting broken machines from sound, when the recording conditions change. Its score is a harmonic mean of three numbers per machine: AUC on the usual condition, AUC on the new condition, and a partial AUC that looks only at the strictest normal clips. Before trusting any model, I tested the scorer on made-up cases where I know the answer. Perfect ranking gives 1.0, reversed ranking gives 0.0, and a single tie drops the score to 0.886. That test showed a real gap: my scorer counts ties as misses and does not standardise the partial AUC like scikit-learn does. I fixed it until my scorer matched the official evaluator to 4e-14. Then I retrained the official autoencoder baseline on all 12 machines with 3 seeds: 56.65 on development against the published 56.66, and 59.47 on evaluation against 59.80. The lesson: test the metric before the model, then reproduce the baseline before trying to beat it.
 
 ## Likely interview questions
 
@@ -212,7 +212,7 @@ Wrong denominator. There are `len(anomaly_scores) * len(normal_scores)` pairs, n
 
 - Wrote and tested a scorer for the DCASE 2026 Task 2 metric (source AUC, target AUC, partial AUC, harmonic mean per machine section) on made-up fixtures: perfect ranking gives 1.0, reversed ranking 0.0, and one tie 0.886.
 - Found and documented, before training any model, that the scorer counts ties as misses (tie case: source AUC 0.95, partial AUC 0.75) and skips scikit-learn's partial-AUC standardisation, so its numbers are not yet comparable with official scores.
-- Wrote study plans for all seven DCASE 2026 tasks with one small made-up diagnostic each (for example, pair accuracy 0.75 for Task 2); no audio model trained yet.
+- Reproduced the official DCASE 2026 Task 2 autoencoder baseline on all 12 machines (3 seeds, official evaluator): development 56.65 vs published 56.66, evaluation 59.47 vs 59.80 (MSE mode); all four published scores matched within 1.5 points.
 
 ## Be ready for these follow-ups
 
@@ -230,7 +230,8 @@ All files are in `results/`. "Tie case" means `section.json -> tie`.
 | seven | DCASE 2026 tasks with a study plan | count of task keys in `demo.json -> metrics` |
 | 1.0 / 1 | perfect case: every part and the harmonic mean | `section.json -> ordered -> harmonic` and `-> sections[0] -> metrics` |
 | 0.0 / 0 | reversed case: every part and the harmonic mean | `section.json -> reversed -> harmonic` and `-> sections[0] -> metrics` |
-| 0.886 | tie case harmonic mean | `section.json -> tie -> harmonic` |
+| 56.65 / 59.47 | baseline, MSE, dev / eval, 3-seed mean | `task2_baseline.json -> decision -> dev_MSE / eval_MSE -> ours_mean` |
+| 0.886 | tie case harmonic mean (old strict scorer) | `section.json -> tie -> harmonic` |
 | 0.95 | tie case source AUC | `section.json -> tie -> sections[0] -> metrics -> source` |
 | 1.0 | tie case target AUC | `section.json -> tie -> sections[0] -> metrics -> target` |
 | 0.75 | tie case partial AUC | `section.json -> tie -> sections[0] -> metrics -> partial` |

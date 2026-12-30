@@ -1,5 +1,5 @@
 import unittest
-from section_score import evaluate
+from section_score import evaluate, evaluate_strict
 
 
 def fixture():
@@ -14,7 +14,14 @@ class TestSection(unittest.TestCase):
         self.assertEqual(evaluate(rows)["harmonic"],1)
         rows[-1]["score"]=19
         metrics = evaluate(rows)["sections"][0]["metrics"]
-        self.assertEqual(metrics,dict(source=.95,target=1.,partial=.75))
+        # Official (scikit-learn) rules: a tie gets half credit, pAUC is McClish-standardised.
+        self.assertAlmostEqual(metrics["source"], .975)
+        self.assertEqual(metrics["target"], 1.)
+        # Area under the ROC up to FPR 0.1: half credit until FPR 0.05, then full: 0.0375 + 0.05.
+        self.assertAlmostEqual(metrics["partial"], 0.5*(1+(0.0875-0.005)/(0.1-0.005)))
+        # The repo's first formula counted the tie as a miss.
+        strict = evaluate_strict(rows)["sections"][0]["metrics"]
+        self.assertEqual(strict,dict(source=.95,target=1.,partial=.75))
 
     def test_leakage(self):
         rows = fixture()
@@ -27,7 +34,8 @@ class TestSection(unittest.TestCase):
         rows = fixture()
         for row in rows:
             row["score"] *= -1
-        self.assertEqual(evaluate(rows)["harmonic"],0)
+        self.assertLess(evaluate(rows)["harmonic"],1e-12)
+        self.assertEqual(evaluate_strict(rows)["harmonic"],0)
 
 
 if __name__=="__main__":

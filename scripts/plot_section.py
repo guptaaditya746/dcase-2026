@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from section_score import evaluate  # noqa: E402
+from section_score import evaluate_strict as evaluate  # noqa: E402  (old strict formula, for teaching)
 from test_section import fixture  # noqa: E402
 
 import matplotlib

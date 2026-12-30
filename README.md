@@ -6,11 +6,24 @@
 
 **Question.** Which audio models still work when the recording conditions, labels or tasks change?
 
-**Answer so far.** No audio model has been trained yet. What exists is a study plan for each of the seven tasks, and a **Task 2 scorer** (anomalous machine sounds) checked on 22 made-up clips.
+**Answer so far.** **The official Task 2 baseline is reproduced on the real data.** We retrained the organisers' autoencoder on all 12 machines with 3 seeds and scored it with the official evaluator. All four scores land within 1.5 points of the published ones:
+
+| Set | Mode | Ours (3-seed mean, range) | Published |
+|---|---|---|---|
+| Development | MSE | 56.65 (55.72–57.18) | 56.66 |
+| Development | Mahalanobis | 57.54 (57.08–58.00) | 57.66 |
+| Evaluation | MSE | 59.47 (58.67–60.32) | 59.80 |
+| Evaluation | Mahalanobis | 55.28 (55.10–55.54) | 54.76 |
+
+[Numbers](results/task2_baseline.json) · [Chart](docs/figures/task2_baseline.png) · [Findings](docs/findings.md). 3 seeds, not the planned 5 (time). Our scorer now follows the official rules (ties count half, standardised partial AUC) and matches the official evaluator to 4e-14 points.
+
+![Our baseline against the published one](docs/figures/task2_baseline.png)
+
+**Earlier work:** a study plan for each of the seven tasks, and a Task 2 scorer checked on 22 made-up clips:
 
 ![What the Task 2 score rewards, on three made-up cases](docs/figures/section.png)
 
-> **Read this first.** Everything here uses made-up inputs. **Known gap:** this scorer counts a tie between a normal and an anomalous clip as a miss, and computes the partial AUC without the standardisation scikit-learn applies. On the tie case, scikit-learn's `roc_auc_score` gives 0.975 for the source AUC (here 0.95) and 0.934 for the partial AUC with `max_fpr=0.1` (here 0.75). Match the organisers' evaluator before scoring any detector.
+> **Read this first.** The section below uses made-up inputs and the old strict scorer (`evaluate_strict`). **Fixed gap:** that scorer counted a tie between a normal and an anomalous clip as a miss, and computes the partial AUC without the standardisation scikit-learn applies. On the tie case, scikit-learn's `roc_auc_score` gives 0.975 for the source AUC (here 0.95) and 0.934 for the partial AUC with `max_fpr=0.1` (here 0.75). `section_score.py` now matches the organisers' evaluator; the real-data numbers above use it.
 
 ## The seven tasks
 
