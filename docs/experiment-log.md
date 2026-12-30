@@ -58,3 +58,7 @@ All four are within the 1.5-point rule, so the baseline is **reproduced**. Per-m
 - The first smoke run failed: the batched loader was also used by the test loader, which still collated sample by sample. Fixed by giving the test loader the same identity collate (batches checked equal).
 - The first fan smoke run failed at the end of testing: the newer matplotlib no longer accepts `boxplot(labels=...)` (patch 3).
 - In our first smoke test (a timing check, not saved in results) the unmodified code took about 48 s per epoch, with 100 epochs per model and 60 models planned. A profile showed the debug check was most of it. That is why patch 2 exists.
+
+## 30 Dec 2026: cleanup
+
+- Removed the 17 downloaded Task 2 zip archives (8157285315 bytes, outside the repo). They were already unpacked, and their MD5 sums are recorded in `results/task2_baseline.json`. Download again from Zenodo with `scripts/task2_run_baseline.sh` if needed.
